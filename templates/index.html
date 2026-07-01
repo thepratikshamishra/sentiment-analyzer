@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentiment Analyzer | TextBlob + Flask</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page">
+  <header class="hero">
+    <h1>Sentiment Analyzer</h1>
+    <p>Classify any piece of text as <span class="pos">Positive</span>,
+       <span class="neg">Negative</span>, or <span class="neu">Neutral</span> —
+       powered by TextBlob's NLP engine.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-panel">
+      <label for="textInput" class="panel-label">Enter text to analyze</label>
+      <textarea id="textInput" maxlength="2000" placeholder="Type or paste a sentence, review, or comment here..."></textarea>
+      <div class="input-footer">
+        <span id="charCount">0 / 2000</span>
+        <button id="analyzeBtn">Analyze Sentiment</button>
+      </div>
+      <p id="errorMsg" class="error-msg"></p>
+    </section>
+
+    <section class="panel result-panel" id="resultPanel" style="display:none;">
+      <h2 class="panel-label">Result</h2>
+      <div class="result-badge" id="sentimentBadge">—</div>
+
+      <div class="score-grid">
+        <div class="score-card">
+          <div class="score-label">Polarity</div>
+          <div class="score-value" id="polarityValue">0.00</div>
+          <div class="score-bar"><div class="score-fill" id="polarityFill"></div></div>
+          <div class="score-hint">-1 (negative) &nbsp;→&nbsp; +1 (positive)</div>
+        </div>
+        <div class="score-card">
+          <div class="score-label">Subjectivity</div>
+          <div class="score-value" id="subjectivityValue">0.00</div>
+          <div class="score-bar"><div class="score-fill" id="subjectivityFill"></div></div>
+          <div class="score-hint">0 (objective) &nbsp;→&nbsp; 1 (subjective)</div>
+        </div>
+      </div>
+      <div class="word-count" id="wordCount"></div>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="history-header">
+        <h2 class="panel-label">Recent Analyses</h2>
+        <button id="clearHistoryBtn" class="link-btn">Clear</button>
+      </div>
+      <ul id="historyList" class="history-list">
+        {% for item in history %}
+        <li class="history-item sentiment-{{ item.sentiment|lower }}">
+          <div class="history-text">{{ item.text }}</div>
+          <div class="history-meta">
+            <span class="tag tag-{{ item.sentiment|lower }}">{{ item.sentiment }}</span>
+            <span>polarity {{ item.polarity }}</span>
+            <span>{{ item.timestamp }}</span>
+          </div>
+        </li>
+        {% else %}
+        <li class="history-empty">No analyses yet — try the box above.</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    Built with Flask &amp; TextBlob · QSkill Python Internship Project
+  </footer>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
